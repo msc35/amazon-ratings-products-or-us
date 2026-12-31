@@ -1,24 +1,22 @@
-# Are products getting worse, or are we harder to please?
+# Are products getting worse, or are we pickier?
 
-I analysed the star ratings of all **571 million Amazon reviews** in the [Amazon Reviews 2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) dataset, and had a small AI model on my laptop read 16,000 unhappy ones.
+Amazon ratings have been falling for years. I wanted to know why, so I looked at the stars of all **571 million reviews** in the [Amazon Reviews 2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) dataset. I also had a small AI model on my laptop read 16,000 unhappy grocery reviews and note the main complaint.
 
-**Short answer:** we give fewer stars than in 2015, mostly to *things* and much less to *stories* such as books and films. Complaints about delivery and bad or stale products grew fastest. The data points to products and delivery as part of the story, but it cannot prove whether products got worse or people got stricter.
+Ratings dropped for almost everything people buy, but hardly for books and movies. In groceries, complaints about delivery and about bad or stale products grew the fastest. That suggests products and delivery are part of the reason. The data can't prove it, because the people writing reviews changed too.
 
 | | |
 |---|---|
-| ![Fewer stars](figures/1_fewer_stars.png) | ![Things and stories](figures/2_things_vs_stories.png) |
-| ![Which one are you](figures/3_which_one_are_you.png) | ![Four stars fading](figures/4_four_stars_fading.png) |
-| ![Pandemic](figures/5_pandemic.png) | ![Reasons](figures/6_reasons.png) |
-
-![Products or us](figures/7_products_or_us.png)
+| ![Grocery ratings by year](figures/1_average_rating.png) | ![Change by category](figures/2_categories.png) |
+| ![Regular reviewers](figures/3_regular_reviewers.png) | ![4-star reviews](figures/4_four_stars.png) |
+| ![Ratings before and after Covid](figures/5_before_covid.png) | ![Reasons for low ratings](figures/6_reasons.png) |
 
 ## Where to look
-- **[notebooks/00_all_findings.ipynb](notebooks/00_all_findings.ipynb)**: every finding in one place, including what did not work
+- **[notebooks/00_all_findings.ipynb](notebooks/00_all_findings.ipynb)**: all results, including the things that didn't work
 - `notebooks/01` to `05`: the full analyses behind it
 - `local_llm/`: how 16,000 reviews were labelled with a local model (Qwen 3.5 4B in Ollama, no paid API). Run the scripts in number order inside that folder, with empty `data/` and `results/` folders
-- `charts.py` and `tables/`: redraw the cards with `python3 charts.py en figures`
+- `charts.py` and `tables/`: redraw the charts with `python3 charts.py figures`
 
-## Read this before quoting a number
+## Limits
 - A lower rating is not proof of lower quality. Sellers, prices, delivery and who bothers to write a review changed too.
 - Only written reviews are in the data. Star-only ratings, possible since 2019, are missing.
 - "Same person, same product" is a statistical comparison. Nobody in the grocery data rated the same item twice.

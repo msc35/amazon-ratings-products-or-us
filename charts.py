@@ -1,12 +1,14 @@
-"""Seven simple cards, each one idea. Drawn only from the small tables in tables/.
-python3 charts.py en|tr <output folder>"""
+"""Seven simple charts for sharing. Drawn only from the small tables in tables/.
+python3 charts.py <output folder>"""
 import csv, os, sys, collections
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyBboxPatch
 HERE = os.path.dirname(os.path.abspath(__file__))
-BLUE, ORANGE, INK, SOFT, GREY = "#257de0", "#f47230", "#191919", "#666666", "#d5d5d5"
+RED, INK, SOFT, GREY, LINE = "#c8372d", "#1f2328", "#6b7177", "#b9bec3", "#e4e6e8"   # red = now, grey = before or comparison
 plt.rcParams["font.family"] = ["Arial", "DejaVu Sans"]
+TITLE = ["Georgia", "DejaVu Serif"]
+L, R = .08, .92                                     # every chart uses the same left and right edge
 def read(name): return list(csv.DictReader(open(f"{HERE}/tables/{name}")))
 
 # ---------- numbers ----------
@@ -24,95 +26,80 @@ def per_1000(p, reason):
     """reason share among 1-2 star reviews x share of 1-2 star reviews = per 1,000 grocery reviews"""
     return 1000 * low_share(p) * llm[p, reason] / sum(v for (q, _), v in llm.items() if q == p)
 
-T = {"en": {
- "src": "Amazon Reviews 2023 (McAuley Lab)",
- 1: ("We give fewer stars\nthan we used to", "Average star rating of groceries on Amazon", "14 million grocery reviews. Written reviews only. Scale zoomed in."),
- 2: ("We cooled on things.\nNot so much on stories.", "Stars lost from 2015 to 2022,\nsame person and same product compared", "571 million star ratings analysed. Other goods fell too.\nStatistical comparison.",
-     ["Phones", "Electronics", "Baby products", "Home & kitchen", "Groceries", "Clothing", "Books", "Movies & TV", "Kindle books"], "Things", "Stories"),
- 3: ("Which one are you?", "Out of 10 people who often review groceries,\n2014-15 compared with 2021-22", "2,584 frequent reviewers. By luck alone it would be about 3 and 3.",
-     ("became harder to please", "stayed about the same", "became easier to please")),
- 4: ("“Good, but not perfect”\nis fading", "4-star reviews out of every 100", "60 million reviews. Books show it too.", ("Groceries", "Pet supplies", "Books")),
- 5: ("The pandemic sped it up.\nIt did not start it.", "Grocery stars compared with 2015,\nsame person and same product compared", "Grocery reviews, monthly.", "Slide starts\nin 2017", "Spring 2020:\nsharp drop", "2015 level"),
- 6: ("What are we unhappy about?", "Out of 1,000 grocery reviews, how many\ngave 1-2 stars mainly for this reason", "An AI model on a laptop sorted 16,000 low-star reviews.\nIt agreed with a check by another AI 72 times out of 100. Estimates.",
-     (("shipping", "Late or damaged delivery"), ("defect", "Bad or stale product"), ("taste", "Didn't like the taste"))),
- 7: ("So: is it the products,\nor is it us?", (("It may be the products", ("Things fell, books barely did", "More complaints about bad or stale items")), ("It may be us", ("4 stars fades even for books", "Those who rarely review fell most"))),
-     "The data cannot settle it.\nWhat do you think?", "Sellers, prices, delivery and who writes reviews changed too.")},
- "tr": {
- "src": "Amazon Reviews 2023 (McAuley Lab)",
- 1: ("Artık daha az\nyıldız veriyoruz", "Amazon'da gıda ürünlerinin ortalama puanı", "14 milyon gıda yorumu. Yalnızca yazılı yorumlar. Ölçek yakınlaştırılmış."),
- 2: ("Eşyalardan soğuduk.\nHikâyelerden pek değil.", "2015'ten 2022'ye kaybedilen yıldız,\naynı kişi ve aynı ürün karşılaştırıldı", "571 milyon yorumun yıldızı incelendi. Diğer eşyalar da düştü.\nİstatistiksel karşılaştırma.",
-     ["Telefon", "Elektronik", "Bebek ürünleri", "Ev ve mutfak", "Gıda", "Giyim", "Kitap", "Film ve dizi", "Kindle kitap"], "Eşyalar", "Hikâyeler"),
- 3: ("Sen hangisisin?", "Sık gıda yorumu yazan 10 kişiden,\n2014-15'e göre 2021-22'de", "2.584 sık yorum yazan kişi. Yalnızca şans olsa yaklaşık 3'e 3 çıkardı.",
-     ("daha zor beğenir oldu", "pek değişmedi", "daha kolay beğenir oldu")),
- 4: ("“İyi ama mükemmel değil”\ndiyenler azalıyor", "Her 100 yorumdan kaçı 4 yıldız?", "60 milyon yorum. Kitaplarda da görülüyor.", ("Gıda", "Evcil hayvan", "Kitap")),
- 5: ("Pandemi düşüşü hızlandırdı.\nAma başlatmadı.", "Gıda puanının 2015'e göre farkı (yıldız),\naynı kişi ve aynı ürün karşılaştırıldı", "Gıda yorumları, aylık.", "Düşüş 2017'de\nbaşlıyor", "2020 baharı:\nsert düşüş", "2015 seviyesi"),
- 6: ("Neden mutsuzuz?", "Her 1.000 gıda yorumundan kaçı\nen çok bu yüzden 1-2 yıldız vermiş", "Mac'teki bir yapay zeka 16.000 düşük puanlı yorumu sınıflandırdı.\nBaşka bir yapay zekanın kontrolüyle 100'de 72 uyuştu. Tahmindir.",
-     (("shipping", "Geç ya da hasarlı kargo"), ("defect", "Bozuk ya da bayat ürün"), ("taste", "Tadını beğenmedi"))),
- 7: ("Peki sebep ürünler mi,\nbiz miyiz?", (("Ürünler olabilir", ("Eşyalar düştü, kitap neredeyse düşmedi", "Bozuk ve bayat ürün şikâyeti arttı")), ("Biz olabiliriz", ("4 yıldız kitaplarda bile azalıyor", "En çok, az yorum yazanlar düştü"))),
-     "Bu veri kesin cevap vermiyor.\nSen ne düşünüyorsun?", "Satıcılar, fiyatlar, kargo ve yorum yazanlar da değişti.")}}
-
-def card(t, sub, note, src):
-    f = plt.figure(figsize=(10.8, 13.5), dpi=100, facecolor="white"); n = t.count("\n")
-    f.text(.07, .95, t, size=50, weight="bold", color=INK, va="top", linespacing=1.12)
-    if sub: f.text(.07, .885 - .062 * n - .012, sub, size=27, color=SOFT, va="top", linespacing=1.25)
-    f.text(.07, .035, note + "\n" + src, size=17, color=SOFT, va="bottom", linespacing=1.4)
+SOURCE = "Data: Amazon Reviews 2023, McAuley Lab"
+def page(title, sub, note):
+    f = plt.figure(figsize=(10.8, 13.5), dpi=100, facecolor="white")
+    f.text(L, .945, title, size=43, weight="bold", family=TITLE, color=INK, va="top", linespacing=1.2)
+    f.text(L, .925 - .055 * (title.count("\n") + 1), sub, size=25, color=SOFT, va="top", linespacing=1.35)
+    f.add_artist(plt.Line2D([L, R], [.092, .092], color=LINE, lw=1.5))
+    f.text(L, .078, note + "\n" + SOURCE, size=17, color=SOFT, va="top", linespacing=1.45)
     return f
-def bare(ax):
+def axes(f, bottom, top, left=L):
+    ax = f.add_axes([left, bottom, R - left, top - bottom])
     for s in ax.spines.values(): s.set_visible(False)
-    ax.tick_params(length=0, labelsize=25, colors=INK)
-def make(lang, out):
-    os.makedirs(out, exist_ok=True); t = T[lang]; src = t["src"]
-    num = lambda x, d=1: f"{x:.{d}f}".replace(".", "," if lang == "tr" else ".")
-    save = lambda f, name: (f.savefig(f"{out}/{name}.png"), plt.close(f))
-    # 1 the drop
-    f = card(*t[1], src); ax = f.add_axes([.1, .17, .8, .52]); bare(ax)
-    xs = range(2015, 2024); ys = [year[x][1] for x in xs]
-    ax.plot(xs, ys, color=ORANGE, lw=9, solid_capstyle="round"); ax.scatter([2015, 2023], [ys[0], ys[-1]], s=420, color=ORANGE, zorder=3)
-    ax.text(2015, ys[0] + .045, num(ys[0]) + " ★", size=54, weight="bold", ha="left"); ax.text(2023, ys[-1] - .045, num(ys[-1]) + " ★", size=54, weight="bold", ha="right", va="top")
-    ax.set(xlim=(2014.7, 2023.3), ylim=(3.68, 4.55), yticks=[], xticks=[2015, 2019, 2023]); save(f, "1_fewer_stars")
-    # 2 things and stories
-    a = t[2]; f = card(*a[:3], src); keys = ["Cell Phones & Accessories", "Electronics", "Baby Products", "Home & Kitchen", "Grocery & Gourmet Food", "Clothing Shoes & Jewelry", "Books", "Movies & TV", "Kindle Store"]
-    ax = f.add_axes([.36, .13, .56, .545]); bare(ax); pos = [0, 1, 2, 3, 4, 5, 6.9, 7.9, 8.9]
-    for p, k, l in zip(pos, keys, a[3]):
-        v = -cat[k]; ax.barh(p, v, .66, color=ORANGE if p < 6 else BLUE); ax.text(v + .012, p, "-" + num(v, 2), va="center", size=29, weight="bold", color=INK)
-    ax.set(yticks=pos, xticks=[], xlim=(0, .72), ylim=(9.5, -.6)); ax.set_yticklabels(a[3], size=27)
-    ax.text(.72, 5, a[4], size=34, weight="bold", ha="right", va="center"); ax.text(.72, 7.9, a[5], size=34, weight="bold", ha="right", va="center")
-    save(f, "2_things_vs_stories")
-    # 3 ten people
-    a = t[3]; f = card(*a[:3], src); ax = f.add_axes([.05, .12, .9, .58]); ax.axis("off"); ax.set(xlim=(0, 9.72), ylim=(0, 7.83)); ax.set_aspect("equal")
-    for y, n, c, l in ((5.75, 4, ORANGE, a[3][0]), (3.15, 4, GREY, a[3][1]), (.55, 2, BLUE, a[3][2])):
-        for i in range(n):
-            x = .75 + i * 1.0; ax.add_patch(Circle((x, y + 1.2), .27, color=c)); ax.add_patch(FancyBboxPatch((x - .27, y), .54, .68, boxstyle="round,pad=.04,rounding_size=.25", color=c))
-        ax.text(4.75, y + 1.0, str(n), size=70, weight="bold", va="center"); ax.text(5.65, y + 1.0, l.replace(" ", "\n", 1) if len(l) > 12 else l, size=29, va="center", linespacing=1.15)
-    save(f, "3_which_one_are_you")
-    # 4 four stars
-    a = t[4]; f = card(*a[:3], src); ax = f.add_axes([.07, .16, .86, .53]); bare(ax)
-    for i, (o, n) in enumerate(((11.1, 8.2), (13.3, 10.1), (16.6, 11.3))):
-        ax.bar(i - .2, o, .37, color=GREY); ax.bar(i + .2, n, .37, color=ORANGE)
-        ax.text(i - .2, o + .3, f"{o:.0f}", ha="center", size=40, weight="bold", color=SOFT); ax.text(i + .2, n + .3, f"{n:.0f}", ha="center", size=40, weight="bold")
-        ax.text(i - .2, .5, "2015", ha="center", size=22, color=INK); ax.text(i + .2, .5, "2023", ha="center", size=22, color=INK)
-    ax.set(xticks=range(3), yticks=[], ylim=(0, 19)); ax.set_xticklabels(a[3], size=30); save(f, "4_four_stars_fading")
-    # 5 pandemic
-    a = t[5]; f = card(*a[:3], src); ax = f.add_axes([.12, .15, .82, .53]); bare(ax); m = [(x, y) for x, y in month if x >= 2015]
-    ax.axhline(0, color=GREY, lw=3); ax.text(2023.5, .012, a[5], size=22, color=SOFT, ha="right"); ax.axvspan(2020.17, 2020.42, color="#fde3d5", lw=0)
-    ax.plot(*zip(*m), color=ORANGE, lw=7, solid_capstyle="round")
-    ax.annotate(a[3], (2017.4, -.075), (2015.2, -.24), size=27, weight="bold", arrowprops=dict(arrowstyle="-", color=INK, lw=2.5), va="center")
-    ax.annotate(a[4], (2020.3, -.27), (2017.0, -.41), size=27, weight="bold", arrowprops=dict(arrowstyle="-", color=INK, lw=2.5), va="center")
-    ax.set(ylim=(-.5, .06), xlim=(2015, 2023.55), xticks=[2015, 2017, 2019, 2021, 2023], yticks=[0, -.2, -.4]); ax.set_yticklabels(["0", num(-.2), num(-.4)]); save(f, "5_pandemic")
-    # 6 reasons
-    a = t[6]; f = card(*a[:3], src); ax = f.add_axes([.07, .15, .86, .61]); bare(ax); ax.set(xticks=[], yticks=[], xlim=(0, 100), ylim=(9.1, -.7))
-    for i, (k, l) in enumerate(a[3]):
-        o, n = per_1000("old", k), per_1000("new", k); y = i * 3.1; ax.text(0, y - .25, l, size=33, weight="bold", va="center")
-        for d, v, c, lab in ((.65, o, GREY, "2014-16"), (1.5, n, ORANGE, "2021-23")):
-            ax.barh(y + d, v, .72, left=15, color=c); ax.text(0, y + d, lab, size=23, va="center", color=SOFT); ax.text(16.3 + v, y + d, f"{v:.0f}", size=36, weight="bold", va="center")
-    save(f, "6_reasons")
-    # 7 question
-    a = t[7]; f = card(a[0], "", a[3], src)
-    for x, c, (h, b) in ((.735, ORANGE, a[1][0]), (.465, BLUE, a[1][1])):
-        ax = f.add_axes([.07, x - .2, .86, .235]); ax.axis("off"); ax.set(xlim=(0, 1), ylim=(0, 1)); ax.add_patch(plt.Rectangle((0, 0), .018, 1, color=c))
-        ax.text(.06, .82, h, size=36, weight="bold", va="center"); [ax.text(.06, .5 - .3 * i, "•  " + s, size=28, va="center") for i, s in enumerate(b)]
-    f.text(.07, .215, a[2], size=38, weight="bold", va="top", linespacing=1.2); save(f, "7_products_or_us")
-if __name__ == "__main__":
-    make(sys.argv[1], sys.argv[2])
-    for r in ("shipping", "defect", "taste", "price", "wrong", "changed", "other"): print(r, round(per_1000("old", r), 1), round(per_1000("new", r), 1))
-    print("low share", low_share("old"), low_share("new"))
+    ax.tick_params(length=0, labelsize=24, colors=INK, pad=10); return ax
+
+def average():
+    f = page("Grocery ratings on Amazon\nhave dropped since 2015", "Average star rating by year", "14 million written reviews. The axis starts at 3.6 stars, not at zero.")
+    ax = axes(f, .16, .74); xs = list(range(2015, 2024)); ys = [year[x][1] for x in xs]
+    for y in (3.6, 3.8, 4.0, 4.2, 4.4): ax.axhline(y, color=LINE, lw=1.5, zorder=0); ax.text(2014.55, y + .012, f"{y:.1f}", size=21, color=SOFT)
+    ax.plot(xs, ys, color=RED, lw=6, marker="o", ms=13, solid_capstyle="round")
+    ax.text(2015.1, ys[0] + .045, f"{ys[0]:.1f}", size=44, weight="bold", color=INK); ax.text(2023.1, ys[-1] + .05, f"{ys[-1]:.1f}", size=44, weight="bold", color=RED, ha="right")
+    ax.set(xlim=(2014.55, 2023.2), ylim=(3.58, 4.53), yticks=[], xticks=[2015, 2017, 2019, 2021, 2023]); return f
+
+def categories():
+    rows = [("Phones", "Cell Phones & Accessories"), ("Electronics", "Electronics"), ("Baby products", "Baby Products"), ("Home & kitchen", "Home & Kitchen"), ("Groceries", "Grocery & Gourmet Food"),
+            ("Clothing", "Clothing Shoes & Jewelry"), ("Books", "Books"), ("Movies & TV", "Movies & TV"), ("Kindle books", "Kindle Store")]
+    f = page("Ratings dropped for almost\neverything we buy,\nbut barely for books", "Change in stars, 2015 to 2022", "Based on 571 million reviews. Compares how the same people rate and how the same\nproducts are rated over time. A selection of categories.")
+    ax = axes(f, .125, .70, .35)
+    for i, (name, key) in enumerate(rows):
+        v = -cat[key]; new = i < 6; ax.barh(i, v, .62, color=RED if new else GREY); ax.text(v + .012, i, f"\u2212{v:.2f}", size=27, weight="bold", color=INK, va="center")
+    ax.set(yticks=range(9), xticks=[], xlim=(0, .7), ylim=(8.6, -.6)); ax.set_yticklabels([r[0] for r in rows], size=26); return f
+
+def people():
+    f = page("4 in 10 regular reviewers\ngive lower ratings now", "10 people who often review groceries,\n2014-15 compared with 2021-22", "2,584 people with 5 or more reviews in each period. If it were only chance,\nabout 3 would go up and 3 would go down.")
+    ax = axes(f, .2, .68); ax.axis("off"); ax.set(xlim=(0, 10), ylim=(0, 7.45)); ax.set_aspect("equal")
+    dark = "#59636d"; spots = [(i, RED) for i in range(4)] + [(i, GREY) for i in range(4, 8)] + [(i, dark) for i in range(8, 10)]
+    for i, c in spots:
+        x = i + .5; ax.add_patch(Circle((x, 6.15), .29, color=c, lw=0)); ax.add_patch(FancyBboxPatch((x - .25, 4.25), .5, 1.25, boxstyle="round,pad=.06,rounding_size=.24", color=c, lw=0))
+    for a, b, c, n, t in ((0, 4, RED, "4", "lower"), (4, 8, GREY, "4", "about\nthe same"), (8, 10, dark, "2", "higher")):
+        ax.plot([a + .2, b - .2], [3.75, 3.75], color=c, lw=4); ax.text(a + .2, 2.75, n, size=58, weight="bold", color=INK, va="center"); ax.text(a + .2, 1.9, t, size=25, color=INK, va="top", linespacing=1.25)
+    return f
+
+def four_stars():
+    f = page("Fewer people leave\n4 stars now", "4-star reviews out of every 100", "60 million reviews in three categories.")
+    ax = axes(f, .14, .76)
+    for i, (name, o, n) in enumerate((("Groceries", 11.1, 8.2), ("Pet supplies", 13.3, 10.1), ("Books", 16.6, 11.3))):
+        ax.bar(i - .19, o, .36, color=GREY); ax.bar(i + .19, n, .36, color=RED)
+        for x, v, y in ((i - .19, o, "2015"), (i + .19, n, "2023")): ax.text(x, v + .25, f"{v:.0f}", ha="center", size=38, weight="bold", color=INK); ax.text(x, -.25, y, ha="center", va="top", size=21, color=SOFT)
+        ax.text(i, -1.35, name, ha="center", va="top", size=28, color=INK)
+    ax.axhline(0, color=INK, lw=2); ax.set(xticks=[], yticks=[], ylim=(-2.4, 18.4), xlim=(-.45, 2.45)); return f
+
+def covid():
+    f = page("Ratings were already falling\nbefore Covid", "Grocery ratings compared with 2015, in stars", "Monthly. Compares how the same people rate and how the same products are rated\nover time.")
+    ax = axes(f, .16, .76); m = [(x, y) for x, y in month if x >= 2015]
+    for y in (0, -.1, -.2, -.3, -.4): ax.axhline(y, color=LINE, lw=1.5, zorder=0); ax.text(2014.2, y + .006, "0" if y == 0 else f"\u2212{-y:.1f}", size=21, color=SOFT)
+    for part, c in (([p for p in m if p[0] < 2020.2], INK), ([p for p in m if p[0] > 2020.1], RED)): ax.plot(*zip(*part), color=c, lw=6, solid_capstyle="round")
+    ax.text(2015.0, -.245, "Falling since 2017", size=27, weight="bold", color=INK, ha="left"); ax.text(2020.75, -.225, "Since Covid", size=27, weight="bold", color=RED)
+    ax.set(ylim=(-.49, .035), xlim=(2014.2, 2023.6), xticks=[2015, 2017, 2019, 2021, 2023], yticks=[]); return f
+
+def reasons():
+    f = page("Why people leave 1 or 2 stars\non groceries", "Number of reviews out of every 1,000", "Main reasons only. Estimated by an AI model that read 16,000 low-star reviews.\nIt matched reference labels, also made by AI, 72 times out of 100.")
+    ax = axes(f, .135, .765); ax.set(xticks=[], yticks=[], xlim=(0, 100), ylim=(8.75, -.5))
+    for i, (k, name) in enumerate((("shipping", "Arrived late or damaged"), ("defect", "Bad or stale product"), ("taste", "Didn't like the taste"))):
+        y = i * 3.05; ax.text(0, y, name, size=30, weight="bold", color=INK, va="center")
+        for d, p, c, lab in ((.82, "old", GREY, "2014\u201316"), (1.62, "new", RED, "2021\u201323")):
+            v = per_1000(p, k); ax.barh(y + d, v, .66, left=15, color=c); ax.text(0, y + d, lab, size=22, va="center", color=SOFT); ax.text(16.3 + v, y + d, f"{v:.0f}", size=33, weight="bold", va="center", color=INK)
+    return f
+
+def question():
+    f = page("Are products getting worse,\nor are we pickier?", "I looked at 571 million Amazon reviews\nand still can't say for sure.", "Prices, sellers, delivery and the people who write reviews changed too.")
+    for y, h, b in ((.665, "Maybe it's the products", "Ratings fell for phones, food and clothes,\nbut hardly for books. More people complain\nabout bad, stale or damaged groceries."), (.405, "Maybe it's us", "Fewer people leave 4 stars, even for books.\nAnd ratings fell most among people\nwho rarely write reviews.")):
+        f.text(L, y, h, size=33, weight="bold", color=RED if y > .5 else INK, va="top"); f.text(L, y - .048, b, size=28, color=INK, va="top", linespacing=1.4)
+    f.text(L, .165, "What do you think?", size=33, weight="bold", family=TITLE, color=INK, va="top"); return f
+
+CARDS = {"1_average_rating": average, "2_categories": categories, "3_regular_reviewers": people, "4_four_stars": four_stars, "5_before_covid": covid, "6_reasons": reasons, "7_question": question}
+def make(out):
+    os.makedirs(out, exist_ok=True)
+    for name, draw in CARDS.items(): f = draw(); f.savefig(f"{out}/{name}.png"); plt.close(f)
+if __name__ == "__main__": make(sys.argv[1])
