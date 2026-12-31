@@ -1,0 +1,84 @@
+period,purchase,length,reason,reviews
+new,not verified,long,changed,15
+new,not verified,long,defect,38
+new,not verified,long,other,24
+new,not verified,long,price,19
+new,not verified,long,shipping,9
+new,not verified,long,taste,106
+new,not verified,long,wrong,15
+new,not verified,medium,changed,10
+new,not verified,medium,defect,44
+new,not verified,medium,other,30
+new,not verified,medium,price,31
+new,not verified,medium,shipping,14
+new,not verified,medium,taste,112
+new,not verified,medium,wrong,28
+new,not verified,short,defect,19
+new,not verified,short,other,16
+new,not verified,short,price,20
+new,not verified,short,shipping,8
+new,not verified,short,taste,39
+new,not verified,short,wrong,7
+new,verified,long,changed,129
+new,verified,long,defect,262
+new,verified,long,other,90
+new,verified,long,price,87
+new,verified,long,shipping,144
+new,verified,long,taste,421
+new,verified,long,wrong,161
+new,verified,medium,changed,117
+new,verified,medium,defect,928
+new,verified,medium,other,243
+new,verified,medium,price,280
+new,verified,medium,shipping,608
+new,verified,medium,taste,1129
+new,verified,medium,wrong,425
+new,verified,short,changed,14
+new,verified,short,defect,518
+new,verified,short,other,293
+new,verified,short,price,166
+new,verified,short,shipping,306
+new,verified,short,taste,922
+new,verified,short,wrong,153
+old,not verified,long,changed,66
+old,not verified,long,defect,71
+old,not verified,long,other,86
+old,not verified,long,price,56
+old,not verified,long,shipping,21
+old,not verified,long,taste,260
+old,not verified,long,wrong,37
+old,not verified,medium,changed,28
+old,not verified,medium,defect,92
+old,not verified,medium,other,84
+old,not verified,medium,price,85
+old,not verified,medium,shipping,23
+old,not verified,medium,taste,262
+old,not verified,medium,wrong,40
+old,not verified,short,changed,2
+old,not verified,short,defect,43
+old,not verified,short,other,66
+old,not verified,short,price,32
+old,not verified,short,shipping,19
+old,not verified,short,taste,88
+old,not verified,short,wrong,17
+old,verified,long,changed,181
+old,verified,long,defect,301
+old,verified,long,other,134
+old,verified,long,price,106
+old,verified,long,shipping,109
+old,verified,long,taste,501
+old,verified,long,wrong,187
+old,verified,medium,changed,140
+old,verified,medium,defect,490
+old,verified,medium,other,285
+old,verified,medium,price,240
+old,verified,medium,shipping,224
+old,verified,medium,taste,1048
+old,verified,medium,wrong,325
+old,verified,short,changed,28
+old,verified,short,defect,399
+old,verified,short,other,503
+old,verified,short,price,171
+old,verified,short,shipping,170
+old,verified,short,taste,840
+old,verified,short,wrong,140

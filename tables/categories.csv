@@ -1,0 +1,35 @@
+Unnamed: 0,category,group,raw reviews,after removing copies,used in model,mean 2015,mean 2022,raw change,like-for-like change 2022,like-for-like change 2023,standard error,too noisy
+0,Cell Phones & Accessories,Physical goods,20812945,20576384,12121433,4.073,3.871,-0.202,-0.592,-0.646,,False
+1,All Beauty,Physical goods,701528,694252,55740,4.167,3.772,-0.395,-0.526,-0.556,0.14,True
+2,Electronics,Physical goods,43886944,43408930,30907326,4.175,3.942,-0.232,-0.494,-0.538,,False
+3,Magazine Subscriptions,Mixed,71497,70922,13847,4.295,3.429,-0.867,-0.491,-0.488,0.112,True
+4,Video Games,Mixed,4624615,4570967,2233390,4.198,3.878,-0.32,-0.47,-0.498,0.007,False
+5,Unknown,Unknown,63814110,63123528,41612533,4.16,3.823,-0.337,-0.452,-0.467,,False
+6,Baby Products,Physical goods,6028884,5967959,3400890,4.26,4.06,-0.2,-0.442,-0.479,0.01,False
+7,Beauty & Personal Care,Physical goods,23911390,23668866,15901512,4.264,3.958,-0.306,-0.417,-0.444,,False
+8,Home & Kitchen,Physical goods,67409944,66737853,52191862,4.253,4.034,-0.219,-0.414,-0.441,,False
+9,Grocery & Gourmet Food,Physical goods,14318520,14187560,9123965,4.393,3.893,-0.499,-0.399,-0.413,0.008,False
+10,Office Products,Physical goods,12845712,12715098,6783353,4.263,4.068,-0.195,-0.398,-0.425,0.005,False
+11,Tools & Home Improvement,Physical goods,26982256,26702211,18115842,4.288,4.006,-0.282,-0.395,-0.418,,False
+12,Health & Household,Physical goods,25631345,25386060,16879014,4.323,4.031,-0.292,-0.386,-0.421,,False
+13,Industrial & Scientific,Physical goods,5183005,5130013,2171855,4.375,3.988,-0.387,-0.382,-0.388,0.015,False
+14,Amazon Fashion,Physical goods,2500939,2475694,270548,4.101,3.779,-0.322,-0.372,-0.365,0.067,True
+15,Pet Supplies,Physical goods,16827862,16673024,11466064,4.2,3.939,-0.261,-0.365,-0.394,0.006,False
+16,Toys & Games,Physical goods,16260406,16086354,10247484,4.35,4.015,-0.336,-0.364,-0.369,0.002,False
+17,Sports & Outdoors,Physical goods,19595170,19380048,11213473,4.306,4.048,-0.259,-0.362,-0.387,0.006,False
+18,Automotive,Physical goods,19955450,19723226,13736401,4.346,4.002,-0.344,-0.359,-0.396,0.007,False
+19,Patio Lawn & Garden,Physical goods,16490047,16318140,10148945,4.204,3.901,-0.304,-0.359,-0.378,0.004,False
+20,Arts Crafts & Sewing,Physical goods,8966758,8876383,5170645,4.381,4.052,-0.328,-0.352,-0.361,0.009,False
+21,Clothing Shoes & Jewelry,Physical goods,66033346,65346154,45022194,4.245,4.064,-0.18,-0.304,-0.318,,False
+22,Health & Personal Care,Physical goods,494121,488990,26545,4.198,3.774,-0.424,-0.292,-0.348,0.363,True
+23,Appliances,Physical goods,2128605,2105948,545490,4.344,4.024,-0.32,-0.267,-0.288,0.016,False
+24,Software,Mixed,4880181,4829120,2971131,4.058,3.668,-0.39,-0.254,-0.298,0.009,False
+25,Musical Instruments,Physical goods,3017439,2983781,1514783,4.325,4.098,-0.227,-0.245,-0.27,0.005,False
+26,Digital Music,Fixed content,130434,128764,5969,4.615,4.496,-0.12,-0.129,-0.023,0.218,True
+27,Books,Fixed content,29475453,29142337,17480586,4.464,4.414,-0.05,-0.117,-0.14,,False
+28,Movies & TV,Fixed content,17328314,17158550,11904387,4.319,4.012,-0.307,-0.109,-0.094,0.004,False
+29,Handmade Products,Physical goods,664162,656784,47541,4.697,4.331,-0.365,-0.1,-0.129,0.544,True
+30,CDs & Vinyl,Fixed content,4827273,4772073,2129171,4.625,4.437,-0.188,-0.086,-0.089,0.011,False
+31,Kindle Store,Fixed content,25577616,25302376,21678842,4.361,4.509,0.147,-0.055,-0.084,,False
+32,Gift Cards,Mixed,152410,150989,29592,4.71,4.295,-0.416,-0.051,-0.011,0.11,True
+33,Subscription Boxes,Mixed,16216,16016,962,,3.716,,,,,True
