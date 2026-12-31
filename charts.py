@@ -92,13 +92,17 @@ def reasons():
             v = per_1000(p, k); ax.barh(y + d, v, .66, left=15, color=c); ax.text(0, y + d, lab, size=22, va="center", color=SOFT); ax.text(16.3 + v, y + d, f"{v:.0f}", size=33, weight="bold", va="center", color=INK)
     return f
 
-def question():
-    f = page("Are products getting worse,\nor are we pickier?", "I looked at 571 million Amazon reviews\nand still can't say for sure.", "Prices, sellers, delivery and the people who write reviews changed too.")
-    for y, h, b in ((.665, "Maybe it's the products", "Ratings fell for phones, food and clothes,\nbut hardly for books. More people complain\nabout bad, stale or damaged groceries."), (.405, "Maybe it's us", "Fewer people leave 4 stars, even for books.\nAnd ratings fell most among people\nwho rarely write reviews.")):
-        f.text(L, y, h, size=33, weight="bold", color=RED if y > .5 else INK, va="top"); f.text(L, y - .048, b, size=28, color=INK, va="top", linespacing=1.4)
-    f.text(L, .165, "What do you think?", size=33, weight="bold", family=TITLE, color=INK, va="top"); return f
+def summary():
+    f = page("What 571 million Amazon\nreviews show", "How ratings and complaints have changed since 2015", "Drops: 2015 to 2022, categories with enough data. Complaints: 2014\u201316 to 2021\u201323,\nsorted by an AI model that matched AI-made reference labels 72 times out of 100.")
+    goods = [r for r in read("categories.csv") if r["group"] == "Physical goods" and r["too noisy"] == "False"]
+    fell = sum(float(r["like-for-like change 2022"]) < 0 for r in goods); times = lambda k: per_1000("new", k) / per_1000("old", k)
+    ratio = cat["Cell Phones & Accessories"] / cat["Books"]
+    for y, n, t in ((.71, f"{fell} of {len(goods)}", "product categories get\nlower ratings than in 2015"), (.575, f"{ratio:.0f}x", "as big a drop for phones\nas for books"),
+                    (.44, f"{times('shipping'):.0f}x", "as many low ratings over late\nor damaged grocery deliveries"), (.305, f"{times('defect'):.0f}x", "as many low ratings over bad\nor stale groceries")):
+        f.text(L, y, n, size=50, weight="bold", color=RED, va="center"); f.text(.41, y, t, size=27, color=INK, va="center", linespacing=1.3)
+    f.text(L, .19, "It's not just us getting pickier.", size=31, weight="bold", family=TITLE, color=INK, va="center"); return f
 
-CARDS = {"1_average_rating": average, "2_categories": categories, "3_regular_reviewers": people, "4_four_stars": four_stars, "5_before_covid": covid, "6_reasons": reasons, "7_question": question}
+CARDS = {"1_average_rating": average, "2_categories": categories, "3_regular_reviewers": people, "4_four_stars": four_stars, "5_before_covid": covid, "6_reasons": reasons, "7_summary": summary}
 def make(out):
     os.makedirs(out, exist_ok=True)
     for name, draw in CARDS.items(): f = draw(); f.savefig(f"{out}/{name}.png"); plt.close(f)

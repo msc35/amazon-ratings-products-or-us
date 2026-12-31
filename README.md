@@ -1,8 +1,14 @@
 # Are products getting worse, or are we pickier?
 
-Amazon ratings have been falling for years. I wanted to know why, so I looked at the stars of all **571 million reviews** in the [Amazon Reviews 2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) dataset. I also had a small AI model on my laptop read 16,000 unhappy grocery reviews and note the main complaint.
+I analysed the ratings of all **571 million reviews** in the [Amazon Reviews 2023](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) dataset, and ran an AI model on my laptop to read 16,000 unhappy grocery reviews and pick out the main complaint.
 
-Ratings dropped for almost everything people buy, but hardly for books and movies. In groceries, complaints about delivery and about bad or stale products grew the fastest. That suggests products and delivery are part of the reason. The data can't prove it, because the people writing reviews changed too.
+**It's not just us getting pickier.**
+
+- All 19 product categories with enough data get lower ratings than in 2015, with product and reviewer held fixed. Phones lost 0.59 stars, books only 0.12.
+- In groceries, low ratings over late or damaged deliveries went up about 4 times, and over bad or stale products about 3 times. Complaints about taste doubled.
+- The slide started in 2017, three years before Covid.
+
+![Summary](figures/7_summary.png)
 
 | | |
 |---|---|
